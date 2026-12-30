@@ -1,6 +1,6 @@
 # Asciidynamics
 
-A ASCII liquid simulation that runs on the terminal, implemented in C++
+A liquid simulation that runs on the terminal, implemented in C++
 ![Asciidynamics](screenshots/asciidynamics.png)
 
 ## Requirements
