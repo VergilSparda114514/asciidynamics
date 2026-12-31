@@ -1,11 +1,9 @@
 #include "Renderer.h"
 
 #include <iostream>
-#include <thread>
-#include <chrono>
 
-Renderer::Renderer(int width, int height, int targetFPS) :
-    m_Width(width), m_Height(height), m_TargetFPS(targetFPS),
+Renderer::Renderer(int width, int height) :
+    m_Width(width), m_Height(height),
     m_Screen(ftxui::Screen::Create(ftxui::Dimension::Fixed(width), ftxui::Dimension::Fixed(height))) {}
 
 static std::string g_Density = ".,-~:;=!*#$@";
@@ -45,11 +43,6 @@ void Renderer::Render(const std::vector<Point>& points)
         {
             m_Screen.CellAt(x, y) = ftxui::Cell{};
         }
-    }
-
-    if (m_TargetFPS > 0)
-    {
-        std::this_thread::sleep_for(std::chrono::nanoseconds(std::chrono::nanoseconds::period::den / m_TargetFPS));
     }
 }
 

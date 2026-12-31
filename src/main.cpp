@@ -8,6 +8,7 @@
 #include <iostream>
 #include <fstream>
 #include <chrono>
+#include <thread>
 
 int main(int argc, const char* argv[])
 {
@@ -56,7 +57,7 @@ int main(int argc, const char* argv[])
         height = theight;
     }
 
-    Renderer renderer{ width, height, fps };
+    Renderer renderer{ width, height };
     Simulator simulator{};
 
     std::ifstream in{ filePath };
@@ -104,5 +105,10 @@ int main(int argc, const char* argv[])
 
         simulator.Update(deltaTime);
         renderer.Render(simulator.GetPoints());
+        
+        if (fps)
+        {
+            std::this_thread::sleep_for(nanoseconds(nanoseconds::period::den / fps));
+        }
     }
 }

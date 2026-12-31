@@ -1,7 +1,13 @@
 #pragma once
 
 #include "Point.h"
+
+#define GLM_ENABLE_EXPERIMENTAL
+#include <glm/gtx/hash.hpp>
+
 #include <vector>
+#include <unordered_map>
+#include <functional>
 
 class Simulator
 {
@@ -16,4 +22,6 @@ public:
 private:
     std::vector<Point> m_Points{};
     std::vector<Point> m_NewPoints{};
+    
+    std::unordered_map<glm::ivec2, std::vector<std::reference_wrapper<const Point>>> m_PointsGrid{};
 };

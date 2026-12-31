@@ -11,7 +11,7 @@
 class Renderer
 {
 public:
-    Renderer(int width = 80, int height = 40, int targetFPS = 30);
+    Renderer(int width = 80, int height = 40);
 
     void Render(const std::vector<Point>& points);
 
@@ -22,7 +22,6 @@ public:
 private:
     int m_Width = 0;
     int m_Height = 0;
-    int m_TargetFPS = 0;
     bool m_EnableBorder = true;
 
     ftxui::Screen m_Screen;
