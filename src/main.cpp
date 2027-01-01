@@ -90,14 +90,17 @@ int main(int argc, const char* argv[])
     float time = 0.0f;
     float lastTime = 0.0f;
     float deltaTime = 0.0f;
+    float timeStep = 1.0f / fps;
+    
+    size_t frameCount = 0;
 
     using namespace std::chrono;
 
-    time_point<high_resolution_clock> start = high_resolution_clock::now();
+    time_point<steady_clock> start = steady_clock::now();
 
     while (true)
     {
-        time_point<high_resolution_clock> now = high_resolution_clock::now();
+        time_point<steady_clock> now = steady_clock::now();
 
         time = duration_cast<nanoseconds>(now - start).count() / static_cast<float>(nanoseconds::period::den);
         deltaTime = time - lastTime;
@@ -105,10 +108,11 @@ int main(int argc, const char* argv[])
 
         simulator.Update(deltaTime);
         renderer.Render(simulator.GetPoints());
-        
+
         if (fps)
         {
-            std::this_thread::sleep_for(nanoseconds(nanoseconds::period::den / fps));
+            time_point<steady_clock> nextTime = start + duration_cast<nanoseconds>(duration<float>(++frameCount * timeStep));
+            std::this_thread::sleep_until(nextTime);
         }
-    }
+    }    
 }
