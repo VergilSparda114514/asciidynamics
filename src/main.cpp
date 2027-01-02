@@ -60,6 +60,8 @@ int main(int argc, const char* argv[])
     Renderer renderer{ width, height };
     Simulator simulator{};
 
+    renderer.SetBorder(border);
+
     std::ifstream in{ filePath };
     std::string str{};
     size_t i = 0;

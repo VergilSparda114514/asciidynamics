@@ -1,8 +1,7 @@
 #include "Simulator.h"
-#include "glm/ext/vector_int2.hpp"
 
-#include <iterator>
 #include <thread>
+#include <iterator>
 #include <type_traits>
 
 static constexpr float g_Gravity = 1.0f;
@@ -33,7 +32,7 @@ static void ScheduleParallel(RandomAccessIterator first, RandomAccessIterator la
         return;
     }
 
-    size_t groupCount = std::min(size, static_cast<size_t>(std::thread::hardware_concurrency()));
+    size_t groupCount = std::max(1uz, std::min(size, static_cast<size_t>(std::thread::hardware_concurrency())));
     size_t groupSize = size / groupCount;
     
     std::vector<std::jthread> threads(groupCount - 1);
