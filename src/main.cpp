@@ -1,5 +1,3 @@
-#include <ftxui/ftxui.hpp>
-
 #include "helpers/args.h"
 #include "Renderer.h"
 #include "Simulator.h"
